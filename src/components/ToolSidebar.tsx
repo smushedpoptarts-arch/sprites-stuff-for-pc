@@ -66,39 +66,49 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
     label: string;
     shortcut?: string;
     icon: React.ReactNode;
-    activeClass: string;
+    buttonClass: string;
+    labelClass?: string;
   }> = [
     {
       id: 'grid',
       label: 'Grid Cut',
       shortcut: 'G',
       icon: <Grid3X3 className="w-4 h-4" />,
-      activeClass: 'bg-[#38BDF8] text-black border-[#FFFA00]',
+      buttonClass:
+        'px-2 py-2 rounded-[66px] border-[#000000] border-double border-[9px] text-[11px]',
+      labelClass: "text-[10px] font-['Georgia',serif]",
     },
     {
       id: 'freehand-lasso',
       label: 'Freehand Line',
       shortcut: 'F',
       icon: <Lasso className="w-4 h-4" />,
-      activeClass: 'bg-[#FBBF24] text-black border-[#00EBFF]',
+      buttonClass:
+        'px-2 py-2 bg-[#fb71e9] rounded-[41.35544px] border-[9px] border-double border-[#000000] text-[11px]',
+      labelClass: "text-[8px] border-[#000000] font-['Georgia',serif]",
     },
     {
       id: 'freehand-poly',
       label: 'Polygon Cut',
       icon: <Pentagon className="w-4 h-4" />,
-      activeClass: 'bg-[#FB923C] text-black border-[#3EFF00]',
+      buttonClass:
+        'px-2 py-2 bg-[#71fb7f] rounded-[66px] border-[#000000] border-[9px] border-double text-[11px]',
+      labelClass: 'text-[11px]',
     },
     {
       id: 'eyedropper',
       label: 'BG Eyedropper',
       icon: <Pipette className="w-4 h-4" />,
-      activeClass: 'bg-[#34D399] text-black border-[#FF00AA]',
+      buttonClass:
+        'px-2 py-2 bg-[#ffb700] rounded-[66px] border-[#000000] border-[9px] border-double text-[11px]',
+      labelClass: 'text-[10px]',
     },
     {
       id: 'pan',
       label: 'Pan Canvas',
       icon: <Hand className="w-4 h-4" />,
-      activeClass: 'bg-[#C084FC] text-black border-[#00FF89]',
+      buttonClass:
+        "bg-[#45ff00] px-0 py-0 text-[27px] w-[262px] text-center font-['Space_Mono',monospace] not-italic font-bold leading-[32.5px] rounded-[29px] border-double border-[11px] border-[#000000] col-span-2 justify-center",
     },
   ];
 
@@ -110,28 +120,32 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
   return (
     <aside className="w-full lg:w-[332px] shrink-0 bg-[#DC2626] p-2 gap-2 flex flex-col overflow-y-auto overflow-x-hidden">
       {/* Cutting Tools Section */}
-      <div className="p-4 border-[5px] border-dotted border-black rounded-[55px] space-y-3 bg-[#ff0000]">
-        <h2 className="text-sm font-display font-extrabold tracking-wide pop-text">
+      <div className="p-4 border-[5px] [border-style:ridge] border-black rounded-[55px] space-y-3 bg-[#0023ff]">
+        <h2 className="text-center text-[18px] border-[9px] rounded-[33px] border-[#ff0000] border-double no-underline font-['Georgia',serif] bg-[#e1a0a0] text-[#000000] leading-[30.7143px] font-extrabold tracking-wide pop-text">
           1. Choose Cutting Tool
         </h2>
         <div className="grid grid-cols-2 gap-2">
           {tools.map((t) => {
             const active = tool === t.id;
+            const bgForGrid =
+              t.id === 'grid'
+                ? active
+                  ? 'bg-[#38BDF8]'
+                  : 'bg-[#FB7185] hover:brightness-105'
+                : active
+                ? 'brightness-105'
+                : 'hover:brightness-105';
             return (
               <button
                 key={t.id}
                 type="button"
                 onClick={() => onToolChange(t.id)}
                 title={t.shortcut ? `${t.label} (Shortcut: ${t.shortcut})` : t.label}
-                className={`flex items-center justify-between gap-1 px-2 py-2 rounded-full border-[4px] text-[11px] font-extrabold transition-all whitespace-nowrap ${
-                  active
-                    ? t.activeClass
-                    : 'bg-[#FB7185] hover:brightness-105 text-black border-[#FFFA00]'
-                } ${t.id === 'pan' ? 'col-span-2 justify-center' : ''}`}
+                className={`flex items-center justify-between gap-1 font-extrabold transition-all whitespace-nowrap text-black ${bgForGrid} ${t.buttonClass}`}
               >
                 <span className="flex items-center gap-1 min-w-0">
                   {t.icon}
-                  <span className="truncate">{t.label}</span>
+                  <span className={`truncate ${t.labelClass || ''}`}>{t.label}</span>
                 </span>
                 {t.shortcut && (
                   <kbd className="px-1.5 py-0.5 rounded-full bg-white border border-black text-[10px] font-mono font-extrabold text-black leading-none shrink-0">
@@ -195,7 +209,7 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
                 max={64}
                 value={gridConfig.cols}
                 onChange={(e) => updateNum('cols', Number(e.target.value), 1)}
-                className="w-full px-3 py-1.5 rounded-full bg-white border-2 border-black text-black font-mono font-extrabold text-sm tabular-nums text-center shadow-[2px_2px_0_#ffffff] focus:outline-none"
+                className="w-full px-3 py-1.5 rounded-full bg-[#890000] border-2 border-black text-[#d8ff00] font-['Outfit',sans-serif] font-extrabold text-[29px] tabular-nums text-center shadow-[2px_2px_0_#ffffff] focus:outline-none"
               />
             </label>
             <label className="block">
@@ -206,7 +220,7 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
                 max={64}
                 value={gridConfig.rows}
                 onChange={(e) => updateNum('rows', Number(e.target.value), 1)}
-                className="w-full px-3 py-1.5 rounded-full bg-white border-2 border-black text-black font-mono font-extrabold text-sm tabular-nums text-center shadow-[2px_2px_0_#ffffff] focus:outline-none"
+                className="w-full px-3 py-1.5 rounded-full bg-[#880000] border-2 border-black text-[#deff00] font-['Outfit',sans-serif] font-extrabold text-[29px] tabular-nums text-center shadow-[2px_2px_0_#ffffff] focus:outline-none"
               />
             </label>
           </div>
@@ -251,14 +265,14 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
                 min={0}
                 value={gridConfig.offsetX}
                 onChange={(e) => updateNum('offsetX', Number(e.target.value), 0)}
-                className="w-1/2 px-2.5 py-1 rounded-full bg-white border-2 border-black text-black font-mono font-bold text-xs tabular-nums text-center focus:outline-none"
+                className="w-1/2 px-2.5 py-1 rounded-full bg-[#ff9300] border-2 border-black text-black font-['Outfit',sans-serif] font-bold text-xs tabular-nums text-center focus:outline-none"
               />
               <input
                 type="number"
                 min={0}
                 value={gridConfig.offsetY}
                 onChange={(e) => updateNum('offsetY', Number(e.target.value), 0)}
-                className="w-1/2 px-2.5 py-1 rounded-full bg-white border-2 border-black text-black font-mono font-bold text-xs tabular-nums text-center focus:outline-none"
+                className="w-1/2 px-2.5 py-1 rounded-full bg-[#ffa900] border-2 border-black text-black font-['Outfit',sans-serif] font-bold text-xs tabular-nums text-center focus:outline-none"
               />
             </div>
           </label>
@@ -270,14 +284,14 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
                 min={0}
                 value={gridConfig.spacingX}
                 onChange={(e) => updateNum('spacingX', Number(e.target.value), 0)}
-                className="w-1/2 px-2.5 py-1 rounded-full bg-white border-2 border-black text-black font-mono font-bold text-xs tabular-nums text-center focus:outline-none"
+                className="w-1/2 px-2.5 py-1 rounded-full bg-[#ffa100] border-2 border-black text-black font-['Outfit',sans-serif] font-bold text-xs tabular-nums text-center focus:outline-none"
               />
               <input
                 type="number"
                 min={0}
                 value={gridConfig.spacingY}
                 onChange={(e) => updateNum('spacingY', Number(e.target.value), 0)}
-                className="w-1/2 px-2.5 py-1 rounded-full bg-white border-2 border-black text-black font-mono font-bold text-xs tabular-nums text-center focus:outline-none"
+                className="w-1/2 px-2.5 py-1 rounded-full bg-[#ffb000] border-2 border-black text-black font-['Outfit',sans-serif] font-bold text-xs tabular-nums text-center focus:outline-none"
               />
             </div>
           </label>
@@ -286,7 +300,7 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
         {/* Checkboxes */}
         <div className="space-y-2 pt-0.5">
           <label className="flex items-center justify-between gap-2 text-xs pop-label cursor-pointer">
-            <span>Skip empty cells</span>
+            <span className="text-[16px]">Skip empty cells</span>
             <input
               type="checkbox"
               checked={gridConfig.skipEmpty}
@@ -297,7 +311,7 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
             />
           </label>
           <label className="flex items-center justify-between gap-2 text-xs pop-label cursor-pointer">
-            <span>Trim transparent edges on cut</span>
+            <span className="text-[15px]">Trim transparent edges on cut</span>
             <input
               type="checkbox"
               checked={trimBounds}
@@ -318,7 +332,7 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
           >
             <Scissors className="w-4 h-4" />
             <span>Slice Grid into Sprites</span>
-            <kbd className="px-1.5 py-0.5 rounded-full bg-white border border-black text-[10px] font-mono font-extrabold text-black leading-none">
+            <kbd className="px-1.5 py-0.5 rounded-full bg-white border border-black text-[17px] font-['Outfit',sans-serif] font-extrabold text-black leading-none">
               S
             </kbd>
           </button>
@@ -329,7 +343,7 @@ export const ToolSidebar: React.FC<ToolSidebarProps> = ({
             onClick={onAutoDetectIslands}
             className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-[#C084FC] hover:brightness-105 border-[4px] border-[#3EFF00] disabled:opacity-40 text-black text-xs font-extrabold transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5 [&_path]:text-[16px]" />
             Auto-Detect Loose Sprites
           </button>
         </div>

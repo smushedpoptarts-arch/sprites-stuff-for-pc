@@ -413,7 +413,7 @@ export default function App() {
   return (
     <div className="min-h-screen lg:h-screen flex flex-col bg-[#DC2626] text-black font-bold">
       {/* Top Bar Contract: 3 zones separated by gap-8 */}
-      <header className="flex items-center justify-between gap-8 px-5 py-3 bg-[#ff0000] border-[33px] border-double border-black rounded-[99px] shadow-[0_3px_0_#ffffff] z-30 shrink-0">
+      <header className="flex items-center justify-between gap-8 px-5 py-3 bg-[#ff0000] border-[12px] [border-style:ridge] border-black rounded-[99px] shadow-[0_3px_0_#ffffff] z-30 shrink-0">
         {/* Zone 1: Single-element brand wordmark */}
         <a
           href="#top"

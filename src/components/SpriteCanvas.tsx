@@ -348,16 +348,16 @@ export const SpriteCanvas: React.FC<SpriteCanvasProps> = ({
       {/* Top Floating Canvas Bar */}
       <div className="z-20 flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-[#EF4444] border-[11px] [border-style:ridge] border-black rounded-[33px]">
         <div className="flex items-center gap-3 min-w-0">
-          <span className="text-sm font-extrabold pop-text truncate max-w-[200px]">
+          <span className="font-['Courier_New',monospace] text-[12px] w-[219px] font-extrabold pop-text truncate">
             {imageName || 'No image loaded'}
           </span>
           {processedCanvas && (
-            <span className="text-xs font-mono font-extrabold tabular-nums pop-label whitespace-nowrap">
+            <span className="text-[17px] font-mono font-extrabold tabular-nums pop-label whitespace-nowrap">
               {imgW} × {imgH} px
             </span>
           )}
           {cursorImgPos && processedCanvas && (
-            <span className="hidden sm:inline text-xs font-mono font-extrabold tabular-nums pop-label whitespace-nowrap">
+            <span className="hidden sm:inline text-[18px] font-mono font-extrabold tabular-nums pop-label whitespace-nowrap">
               · X:{Math.floor(cursorImgPos.x)} Y:{Math.floor(cursorImgPos.y)}
             </span>
           )}
@@ -465,7 +465,7 @@ export const SpriteCanvas: React.FC<SpriteCanvasProps> = ({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-extrabold rounded-full bg-[#e200ff] hover:brightness-105 border-[4px] border-[#00FF89] text-black transition-all whitespace-nowrap shrink-0"
+            className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-extrabold rounded-full bg-[#680973] hover:brightness-105 border-[4px] border-[#00FF89] text-[#25ff00] transition-all whitespace-nowrap shrink-0"
           >
             <Upload className="w-3.5 h-3.5" />
             Upload Image
@@ -479,7 +479,7 @@ export const SpriteCanvas: React.FC<SpriteCanvasProps> = ({
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onDoubleClick={handleDoubleClick}
-        className={`relative flex-1 flex items-center justify-center overflow-hidden bg-[#fe0000] rounded-[33px] mx-2 border-2 border-black ${cursorStyle}`}
+        className={`relative flex-1 flex items-center justify-center overflow-hidden bg-[#fe0000] rounded-[33px] mx-2 border-2 border-black text-left text-[19px] ${cursorStyle}`}
       >
         {processedCanvas ? (
           <div
@@ -671,7 +671,7 @@ export const SpriteCanvas: React.FC<SpriteCanvasProps> = ({
       </div>
 
       {/* Bottom Helpful Guide Bar */}
-      <div className="z-20 flex items-center justify-between gap-4 mx-2 my-1.5 px-5 py-2 rounded-full bg-[#EF4444] border-2 border-black text-xs">
+      <div className="z-20 flex items-center justify-between gap-4 mx-2 my-1.5 px-5 py-2 rounded-full bg-[#6def44] border-2 border-black font-['Times_New_Roman',Times,serif] text-[21px]">
         <div className="flex items-center gap-2 pop-label min-w-0">
           <MousePointerClick className="w-3.5 h-3.5 text-black shrink-0" />
           <span className="truncate">{toolHint}</span>
