@@ -423,7 +423,7 @@ export default function App() {
           }}
           className="px-4 py-1 rounded-full text-2xl font-['Courier_New',monospace] font-bold not-italic no-underline text-left bg-[#00ff55] tracking-tight text-black [text-shadow:2px_2px_0_#ffffff] whitespace-nowrap shrink-0"
         >
-          Sprinkles & Stuff
+          Sprites & Stuff
         </a>
 
         {/* Zone 2: Clean single-line navigation links */}

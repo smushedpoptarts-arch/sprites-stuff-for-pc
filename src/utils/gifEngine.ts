@@ -251,7 +251,7 @@ export async function exportFramesAsZip(
       JSON.stringify(
         {
           meta: {
-            app: 'Sprinkles & Stuff',
+            app: 'Sprites & Stuff',
             format: 'RGBA8888',
             frameCount: active.length,
           },

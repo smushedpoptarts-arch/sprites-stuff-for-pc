@@ -173,7 +173,7 @@ export const FramesAndExportPanel: React.FC<FramesAndExportPanelProps> = ({
     if (activeFrames.length === 0) return;
     setIsExportingZip(true);
     try {
-      await exportFramesAsZip(activeFrames, includeAtlasJson, 'sprinkles-and-stuff');
+      await exportFramesAsZip(activeFrames, includeAtlasJson, 'sprites-and-stuff');
       showNotice(`Downloaded ${activeFrames.length} transparent PNGs`);
     } catch (err) {
       showNotice(err instanceof Error ? err.message : 'ZIP export failed');
