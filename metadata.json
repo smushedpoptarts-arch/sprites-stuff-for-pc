@@ -1,0 +1,6 @@
+{
+  "name": "SpriteCut",
+  "description": "2D spritesheet cutter with grid and freehand slicing, transparent PNG export, background removal, and bidirectional GIF conversion.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
